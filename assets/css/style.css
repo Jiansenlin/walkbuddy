@@ -45,6 +45,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .btn-outline:hover { background: var(--ink); color: #fff; }
 .btn-whatsapp { background: var(--green-wa); color: #fff; box-shadow: 0 8px 20px rgba(37,211,102,.3); }
 .btn-whatsapp:hover { background: #1ebe5d; box-shadow: 0 12px 26px rgba(37,211,102,.42); }
+.btn-email { background: #fff; color: var(--orange-dark); border: 2px solid var(--orange); }
+.btn-email:hover { background: var(--orange); color: #fff; }
+.contact-card .btn-email { background: transparent; border-color: #fff; color: #fff; }
+.contact-card .btn-email:hover { background: rgba(255,255,255,.18); color: #fff; }
 
 /* ---- Header ---- */
 .site-header {
@@ -168,7 +172,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .contact-content { position: relative; z-index: 2; }
 .contact-content h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 900; letter-spacing: -1px; margin: 10px 0 14px; line-height: 1.18; }
 .contact-content p { font-size: 16px; opacity: .95; max-width: 520px; margin-bottom: 26px; }
-.contact-phone { margin-top: 14px; font-weight: 800; font-size: 15px; opacity: .9; }
+.contact-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.contact-phone { margin-top: 16px; font-weight: 700; font-size: 14px; opacity: .95; }
+.contact-mail { color: #fff; text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
+.contact-mail:hover { opacity: .8; }
 .contact-art { position: relative; min-height: 200px; }
 .chat-bubble { background: #fff; border-radius: 20px 20px 20px 4px; padding: 22px; width: 180px; box-shadow: var(--shadow); transform: rotate(-5deg); }
 .chat-line { height: 12px; background: #F2E6DC; border-radius: 6px; margin-bottom: 10px; }

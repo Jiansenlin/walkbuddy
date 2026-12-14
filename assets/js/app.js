@@ -5,6 +5,11 @@
   var products = window.PRODUCT_DATA.products;
   var dict = window.I18N;
   var WA_NUMBER = "8613713892558"; // digits only, country code 86 + phone, no "+"
+  var EMAIL = "walkbuddy@163.com"; // contact email
+
+  function mailLink(subject) {
+    return "mailto:" + EMAIL + (subject ? "?subject=" + encodeURIComponent(subject) : "");
+  }
 
   function t(key) {
     return (dict[LANG] && dict[LANG][key]) || dict.en[key] || key;
@@ -43,7 +48,11 @@
       LANG === "en" ? "Hi! I'm interested in your pet products." : "你好！我想咨询你们的宠物用品。"
     );
     document.getElementById("waFloat").href = waLink();
-    document.getElementById("contactPhone").textContent = "+86 137 1389 2558";
+    document.getElementById("contactPhone").innerHTML =
+      (LANG === "en" ? "Or email us at " : "或发邮件至 ") +
+      '<a href="' + mailLink() + '" class="contact-mail">' + EMAIL + "</a>";
+    var ce = document.getElementById("contactEmail");
+    if (ce) ce.href = mailLink(LANG === "en" ? "Hello WalkBuddy, I have a question." : "你好 WalkBuddy，我想咨询一下。");
     document.getElementById("year").textContent = new Date().getFullYear();
   }
 
@@ -153,7 +162,12 @@
             '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.8 9.8 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>' +
             t("modal.inquire") +
           "</a>" +
-          '<a class="btn btn-outline" href="' + p.source + '" target="_blank" rel="noopener">' + t("modal.source") + " ↗</a>" +
+          '<a class="btn btn-email" href="' + mailLink(
+            LANG === "en" ? "Product Inquiry: " + L(p.name) : "产品咨询：" + L(p.name)
+          ) + '">' +
+            '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>' +
+            t("modal.email") +
+          "</a>" +
         "</div>" +
       "</div>" +
       '<div class="modal-info">' +
