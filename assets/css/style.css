@@ -242,6 +242,29 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .zoom-hint { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.9); border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; font-size: 13px; opacity: 0; transition: opacity .2s; }
 .gallery-item:hover .zoom-hint { opacity: 1; }
 .modal-empty { color: var(--muted); padding: 20px 0; }
+button.btn { border: none; }
+
+/* ---- Email contact modal ---- */
+.email-dialog { max-width: 520px; }
+.email-modal-body { padding: 40px 34px; text-align: center; }
+.email-modal-icon { font-size: 52px; line-height: 1; margin-bottom: 14px; }
+.email-modal-body h2 { font-size: 26px; font-weight: 900; letter-spacing: -.5px; }
+.email-modal-sub { color: var(--muted); font-size: 15px; margin: 10px 0 26px; }
+.email-address-box {
+  background: var(--cream); border: 2px dashed var(--orange); border-radius: 16px;
+  padding: 18px 20px; margin-bottom: 8px;
+}
+.email-address-label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.email-address-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.email-address-value { font-size: 20px; font-weight: 900; color: var(--ink); word-break: break-all; flex: 1; text-align: left; min-width: 180px; }
+.btn-copy { background: var(--orange); color: #fff; padding: 10px 20px; font-size: 14px; flex-shrink: 0; }
+.btn-copy:hover { background: var(--orange-dark); }
+.email-copy-tip { min-height: 20px; font-size: 13px; font-weight: 800; color: var(--coral); margin: 6px 0; }
+.email-copy-tip.ok { color: var(--teal); }
+.email-modal-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.email-modal-actions .btn { flex: 1; min-width: 150px; }
+.email-modal-hint { color: var(--muted); font-size: 12.5px; margin-top: 20px; line-height: 1.5; }
+.contact-mail { padding: 0; }
 
 /* ---- Lightbox ---- */
 .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; padding: 30px; cursor: zoom-out; }
